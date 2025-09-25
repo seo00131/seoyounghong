@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사과 숫자 퍼즐</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 인트로 화면 -->
+    <div id="intro-screen" class="intro-screen">
+        <div class="intro-container">
+            <div class="intro-header">
+                <div class="game-brand">GameSalen</div>
+                <div class="game-title">
+                    <span class="title-fruit">Fruit</span>
+                    <span class="title-box">Box</span>
+                </div>
+            </div>
+            
+            <div class="intro-content">
+                <div class="play-section">
+                    <div class="play-button" id="play-button">
+                        <div class="play-icon">🍎</div>
+                        <div class="play-text">Play</div>
+                    </div>
+                </div>
+                
+                <div class="sample-apples">
+                    <div class="sample-apple">5</div>
+                    <div class="sample-apple">7</div>
+                    <div class="sample-apple">6</div>
+                    <div class="sample-apple">8</div>
+                    <div class="sample-apple">3</div>
+                    <div class="sample-apple">2</div>
+                    <div class="sample-apple">9</div>
+                    <div class="sample-apple">1</div>
+                    <div class="sample-apple">4</div>
+                </div>
+            </div>
+            
+            <div class="intro-footer">
+                <button class="reset-btn">Reset</button>
+                <div class="settings">
+                    <label class="setting-item">
+                        <input type="checkbox" id="light-colors">
+                        <span>Light Colors</span>
+                    </label>
+                    <label class="setting-item">
+                        <input type="checkbox" id="bgm" checked>
+                        <span>BGM</span>
+                    </label>
+                    <div class="volume-slider">
+                        <input type="range" id="volume" min="0" max="100" value="50">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div id="game-screen" class="game-container hidden">
+        <!-- 헤더 -->
+        <header class="game-header">
+            <div class="title">
+                <span class="apple-icon">🍎</span>
+                <h1>사과 숫자 퍼즐</h1>
+            </div>
+            <div class="game-info">
+                <div class="score-display">
+                    <span>점수: <span id="score">0</span></span>
+                </div>
+                <div class="best-score-display">
+                    <span>최고 점수: <span id="best-score">0</span></span>
+                </div>
+                <div class="status-display">
+                    <span>상태: <span id="status">playing</span></span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="skip-btn" class="skip-btn">스킵</button>
+                <button id="intro-btn" class="intro-btn">인트로로</button>
+            </div>
+        </header>
+
+        <!-- 게임 영역 -->
+        <main class="game-area">
+            <div id="game-grid" class="game-grid"></div>
+            <!-- 사이드 타이머 바 -->
+            <div class="side-timer">
+                <div class="timer-bar-container">
+                    <div class="timer-bar" id="timer-bar"></div>
+                </div>
+                <div class="timer-text">
+                    <span id="timer">60</span>
+                    <span class="timer-label">초</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- 푸터 (게임 규칙) -->
+        <footer class="game-footer">
+            <div class="rules">
+                <p><strong>목표:</strong> 사과 숫자의 합이 10이 되도록 선택</p>
+                <p><strong>조작법:</strong> 마우스로 드래그하여 사과 선택</p>
+                <p><strong>점수 규칙:</strong> 선택한 사과 개수 = 점수 (예: 3개로 합 10→3점)</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 게임 종료 모달 -->
+    <div id="game-over-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>게임 종료!</h2>
+            <p>최종 점수: <span id="final-score">0</span>점</p>
+            <button id="restart-btn" class="restart-btn">다시 시작</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
